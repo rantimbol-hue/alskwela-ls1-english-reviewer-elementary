@@ -1,4 +1,4 @@
-/* English stimuli v4.1.1
+/* English stimuli v4.1.2
    Original visual renditions of the foundation stimuli. The same geometry is
    used in the quiz and in the report. Coordinates start at the top left. */
 globalThis.ls1EnglishFigures = (() => {

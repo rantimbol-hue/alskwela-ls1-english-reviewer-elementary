@@ -1,10 +1,10 @@
 {
   "app": "Elementary_LS1_English",
-  "version": "4.1.1",
-  "build": "elementary-ls1-english-illustrated-v4-1-1",
+  "version": "4.1.2",
+  "build": "elementary-ls1-english-illustrated-v4-1-2",
   "report_type": "Three sections; score, start and finish times, elapsed duration; missed-answer LC hints",
   "banner": "home update control and footer verification",
-  "question_bank": "expandable v4.0; existing bank unchanged",
+  "question_bank": "1.0.1 · approved corrections to LS1E-ELEM-016",
   "footer_branding": "Developed by Ralph Anthony Timbol",
   "time_zone": "Asia/Manila (PHT)",
   "duration_definition": "Wall-clock elapsed time, including breaks"
