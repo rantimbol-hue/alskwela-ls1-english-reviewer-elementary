@@ -1,7 +1,7 @@
 {
   "app": "Elementary_LS1_English",
-  "version": "4.1.0",
-  "build": "elementary-ls1-english-illustrated-v4-1-0",
+  "version": "4.1.1",
+  "build": "elementary-ls1-english-illustrated-v4-1-1",
   "report_type": "Three sections; score, start and finish times, elapsed duration; missed-answer LC hints",
   "banner": "home update control and footer verification",
   "question_bank": "expandable v4.0; existing bank unchanged",

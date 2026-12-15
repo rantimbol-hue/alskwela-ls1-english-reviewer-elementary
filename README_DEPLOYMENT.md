@@ -1,12 +1,12 @@
 # ALSKwela A&E 2027 — Elementary LS1 English (90 questions)
 
-## Illustrated reviewer v4.1.0
+## Illustrated reviewer v4.1.1
 
-Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **English reviewer v4.1.0** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
+Existing users can reopen the installed reviewer online or refresh its home screen once. Look for **English reviewer v4.1.1** and the offline confirmation. Keep the same browser and site data to preserve saved practice. If an older screen persists, open [the update checker](./verify-update-v3.html) online, select **Check and activate**, then open the reviewer.
 
 This release checks for app updates on launch and reconnect. Use **Check for updates** on the home screen to check manually. If **Reload reviewer** appears, select it to open the installed update. During a quiz, finish or use **Save & exit** first. The separate question-bank button checks for additional sets.
 
-For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, report-v3-check.json and verify-update-v3.html in sync. Deploy the complete reviewer including bank/stimulus-figures.js. Test an upgrade with saved progress and reopen offline before rollout.
+For future app releases, use a fresh cache name in sw.js and keep VERSION, the index.html appVersion and display labels, the version header in bank/stimulus-figures.js, report-v3-check.json and verify-update-v3.html in sync. The worker checks both the page and illustration versions before replacing the offline copy. Test an upgrade with saved progress and reopen offline before rollout.
 
 ## Publish to GitHub Pages
 1. Create a **new** public repository, suggested name `alskwela-ls1-english-reviewer-elementary`.
