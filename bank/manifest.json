@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "app_id": "Elementary_LS1_English",
-  "bank_version": "1.0.2",
+  "bank_version": "1.0.3",
   "trial_size": 30,
   "foundation_count": 90,
-  "foundation_sha256": "e5d22a08e340bfd6fcd9e5ad8768e539c6ad1c536c1cd9f24b7b210b6b35e8b7",
+  "foundation_sha256": "67875efe472ffe3a28c23e76ede6dcfe83e4e766892786c585726f2a9f168786",
   "foundation_sets": [
     "A",
     "B",
