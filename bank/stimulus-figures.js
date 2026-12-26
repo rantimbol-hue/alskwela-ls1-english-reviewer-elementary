@@ -1,4 +1,4 @@
-/* English stimuli v4.1.4
+/* English stimuli v4.2.0
    Original visual renditions of the foundation stimuli. The same geometry is
    used in the quiz and in the report. Coordinates start at the top left. */
 globalThis.ls1EnglishFigures = (() => {
@@ -476,4 +476,104 @@ globalThis.ls1EnglishFigures = (() => {
     ['LS1E-ELEM-088', barChart('Daily Reading Time', 'Minutes',
       [['Monday', 20], ['Tuesday', 15], ['Wednesday', 30], ['Thursday', 25]], 30)],
   ]);
+})();
+
+// Original Elementary LS1 English classroom samples for Set D.
+(function(){
+const descriptions={
+  "96": "Public garden notice. Stay on the path. Leave flowers on the plants. Put litter in the bins.",
+  "98": "A reading room started lending books on Sundays. In the four weeks before the change, 84 books were borrowed, 12 chairs were available and 5 volunteers helped. In the four weeks after, 116 books were borrowed, 18 chairs were available and 7 volunteers helped.",
+  "100": "In one week, the repair desk finished 14 bags, 9 umbrellas and 6 pairs of shoes. The record lists completed repairs only.",
+  "111": "Sample library loan form. First field, full name of borrower. Second field, book title, marked X and left blank. Third field, date borrowed.",
+  "112": "A confirmed workshop card lists Group B, Room 4 and June 12. The draft attendance form lists Group B, Room 7 and June 12.",
+  "115": "A sample exhibit in a community hall shows baskets made by two local weaving groups. One basket has a handle and the other has a lid. Each group shared one example of its work.",
+  "116": "For a public exhibit of mats by the invited group, Photo A has a verified maker and permission for class only. Photo B has a verified maker and permission for public display. Photo C has the photographer’s permission only and an unknown maker.",
+  "117": "The sample poster has a small heading “Seed Swap” above a large leaf. The date and place, Saturday at 9 AM at Town Hall, appear in much larger letters below the leaf.",
+  "118": "Club activity votes. Three horizontal bars start at zero on a scale marked 0, 3, 6, 9 and 12. The solid music bar ends at 6, the vertically striped drawing bar at 12 and the horizontally striped dance bar at 9.",
+  "120": "Seed planting video plan. Frame 1 shows a seed going into a pot. Voice and caption both say “Place one seed.” Frame 2 shows soil being added. The voice says “Use just a little soil.” There is no caption."
+},ink='#173651',teal='#08685d',mint='#d7f0e7',white='#ffffff',gold='#fac55e',rust='#8c4226'
+function add(n,height,title,paint){
+globalThis.ls1EnglishFigures.set('LS1E-ELEM-'+String(n).padStart(3,'0'),{width:320,height,description:descriptions[n],draw(g){
+ const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+ const T=(s,x,y,z=15,b=false,c=ink)=>g.label(s,x,y,z,b,c)
+ const F=(pts,fill)=>g.path(pts,{fill,closed:true})
+ B(0,0,320,height,'#e9f4f9');B(0,0,320,35,ink);T(title,12,23,16,true,white);T('SAMPLE',251,22,13,true,gold)
+ const R=(y,cols,rows,h=36)=>rows.forEach((row,i)=>row.forEach((v,j)=>{
+ B(cols[j],y+i*h,cols[j+1]-cols[j]-2,h-2,i?white:mint)
+ v.split('/').forEach((s,l)=>T(s,cols[j]+7,y+i*h+(v.includes('/')?h/2-4+l*18:h/2+5),15,!i,i?ink:teal))
+ }))
+ const dot=(x,y,r,c)=>F(Array.from({length:24},(_,k)=>[x+r*Math.cos(k*Math.PI/12),y+r*Math.sin(k*Math.PI/12)]),c)
+ paint(B,T,F,R,dot,g)
+}})
+}
+add(96,198,'Public garden notice',(B,T,F,R,dot)=>{
+ B(9,44,302,145);B(55,101,4,52,teal)
+ F([[56,141],[32,133],[24,114],[42,117]],teal);F([[57,130],[81,122],[88,105],[71,110]],teal)
+ for(let i=0;i<6;i++)dot(57+16*Math.cos(i*Math.PI/3),82+16*Math.sin(i*Math.PI/3),11,rust)
+ dot(57,82,11,gold);B(27,153,60,4,teal)
+ T('Stay on the path.',102,78,17,true);T('Leave flowers on',102,111,17,true);T('the plants.',102,132,17,true);T('Put litter in the bins.',102,166,17,true)
+})
+add(98,242,'Sunday lending begins',(B,T,F,R)=>{
+ T('Each period covers four weeks.',12,60)
+ R(74,[8,175,244,314],[['Reading room','Before','After'],['Books borrowed','84','116'],['Chairs available','12','18'],['Volunteers','5','7']],40)
+})
+add(100,194,'Repair desk • One week',(B,T)=>{
+ T('Completed repairs',12,60,16,true)
+ ;[['Bags',14],['Umbrellas',9],['Pairs of shoes',6]].forEach(([s,v],i)=>{let y=75+39*i;T(s,10,y+19);B(119,y,v*11,27,teal);T(String(v),126+v*11,y+19,16,true)})
+ B(117,70,2,116,ink)
+})
+add(111,220,'Library loan form',(B,T)=>{
+ B(9,43,302,168)
+ ;['Full name of borrower','Book title','Date borrowed'].forEach((s,i)=>{let y=66+i*54;T(s,19,y,15,true);B(19,y+28,279,1,ink)})
+ B(18,128,24,19,teal);T('X',25,143,14,true,white)
+})
+add(112,205,'Workshop attendance',(B,T,F,R)=>{
+ R(44,[8,81,207,314],[['Field','Confirmed/card','Draft/form'],['Group','B','B'],['Room','4','7'],['Date','June 12','June 12']],38)
+})
+add(115,225,'Community hall exhibit',(B,T,F,R,dot,g)=>{
+ T('Two local weaving groups shared',12,58);T('one basket each.',12,78)
+ for(let i=0;i<2;i++){
+ const x=81+i*157
+ B(x-72,88,144,128)
+ if(!i){g.path([[x-33,139],[x-28,117],[x-15,105],[x,102],[x+15,105],[x+28,117],[x+33,139]],{stroke:rust,weight:5})}
+ else{F([[x-51,134],[x-33,119],[x+33,119],[x+51,134]],rust);B(x-8,112,16,7,rust)}
+ F([[x-50,138],[x+50,138],[x+36,195],[x-36,195]],'#efba70')
+ for(let j=-3;j<=3;j++)B(x+10*j,139,3,55,rust)
+ for(let j=0;j<5;j++)B(x-47+j*2.4,144+j*10,94-j*4.8,4,j%2?rust:'#ffda9a')
+ B(x-51,136,102,5,ink);B(x-37,193,74,4,rust)
+ }
+})
+add(116,248,'Mat photos • Group review',(B,T,F,R)=>{
+ T('For a public exhibit of mats made',12,59)
+ T('by the invited weaving group',12,78)
+ R(91,[7,69,174,315],[['Photo','Maker/verified?','Permission'],['A','Yes','Class only'],['B','Yes','Public exhibit'],['C','Unknown','Photographer/only']],37)
+})
+add(117,256,'Poster draft',(B,T,F)=>{
+ B(8,43,304,205,white);T('Seed Swap',118,64,15,true)
+ F([[79,171],[87,121],[120,93],[162,83],[242,78],[219,133],[189,162],[133,174]],teal)
+ gLine([[71,184],[138,139],[209,101]],4);gLine([[140,138],[136,106]],3);gLine([[164,125],[196,130]],3)
+ function gLine(p,w){for(let i=1;i<p.length;i++){const [x,y]=p[i-1],[u,v]=p[i],d=Math.hypot(u-x,v-y),a=(v-y)*w/d,b=(x-u)*w/d;F([[x,y],[u,v],[u+a,v+b],[x+a,y+b]],gold)}}
+ T('SATURDAY • 9 AM',57,207,23,true);T('TOWN HALL',87,235,22,true)
+})
+add(118,232,'Club activity votes',(B,T,F)=>{
+ B(8,43,304,182)
+ for(let i=0;i<=4;i++){B(96+i*48,55,1,137,'#a9bacc');T(String(i*3),91+i*48,213,14,true)}
+ ;[['Music',6],['Drawing',12],['Dance',9]].forEach(([s,v],i)=>{
+ let y=62+i*45;T(s,16,y+20,16,true);B(96,y,v*16,29,teal)
+ if(i===1)for(let j=0;j<15;j++)B(103+j*12,y+3,2,23,white)
+ if(i===2)for(let j=0;j<3;j++)B(99,y+5+j*8,138,2,white)
+ })
+ B(95,55,2,139,ink);B(95,193,194,2,ink)
+})
+add(120,267,'Seed planting • Video plan',(B,T,F,R,dot)=>{
+ for(let i=0;i<2;i++){
+ const x=82+156*i;B(x-73,42,145,215)
+ T('Frame '+(i+1),x-30,62,15,true)
+ F([[x-34,116],[x+34,116],[x+25,148],[x-25,148]],rust);B(x-38,112,76,8,'#cc7044')
+ if(!i){dot(x,92,6,rust);B(x-1,100,2,7,ink);F([[x-5,105],[x+5,105],[x,111]],ink)}
+ else{F([[x-34,112],[x,101],[x+34,112]],'#64452d');for(let j=0;j<6;j++)dot(x-10+j*4,78+j%3*8,2.7,'#64452d')}
+ T('Voice',x-64,169,14,true,teal);T(i?'Use just a':'Place one seed.',x-64,186);if(i)T('little soil.',x-64,203)
+ T('Caption',x-64,227,14,true,teal);T(i?'[blank]':'Place one seed.',x-64,246)
+ }
+})
 })();
